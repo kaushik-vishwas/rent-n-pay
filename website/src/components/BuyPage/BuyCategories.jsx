@@ -10,6 +10,8 @@
 // import { useRouter, useSearchParams } from 'next/navigation';
 // import { ChevronRight } from 'lucide-react';
 
+
+
 // const BuyCategories = () => {
 //   const [categories, setCategories] = useState([]);
 //   const [loading, setLoading] = useState(true);
