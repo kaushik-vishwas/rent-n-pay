@@ -161,36 +161,67 @@ export function enrichProductWithListingTemplateVendorRents(product, template) {
 
 function buildProductPatchFromTemplate(product, template) {
   const templateTierMap = collectTemplateTiers(template);
-  if (!templateTierMap.size) return { changed: false, patch: {} };
-
   const patch = {};
   let changed = false;
   const productPlain = plainDoc(product);
 
-  const nextTop = mergeVendorRentsIntoTierList(
-    productPlain.rentalConfigurations || [],
-    templateTierMap,
-  );
-  const prevTop = (productPlain.rentalConfigurations || []).map(plainDoc);
-  if (JSON.stringify(nextTop) !== JSON.stringify(prevTop)) {
-    patch.rentalConfigurations = nextTop;
+  // Media: the template's photos are what the storefront should show, so copy
+  // them onto the vendor product (top-level image/images and per-variant images).
+  const cleanUrls = (arr) =>
+    Array.isArray(arr)
+      ? arr.filter((u) => typeof u === 'string' && u.trim())
+      : [];
+  const tplVariants = Array.isArray(template?.variants) ? template.variants : [];
+  const tplTopImages = cleanUrls(template?.images).slice(0, 10);
+  const nextImages = tplTopImages.length
+    ? tplTopImages
+    : tplVariants.flatMap((v) => cleanUrls(v?.images)).slice(0, 10);
+  const nextImage = cleanUrls([template?.image])[0] || nextImages[0] || '';
+  if (
+    nextImage &&
+    (productPlain.image !== nextImage ||
+      JSON.stringify(cleanUrls(productPlain.images)) !==
+        JSON.stringify(nextImages))
+  ) {
+    patch.image = nextImage;
+    patch.images = nextImages;
     changed = true;
+  }
+
+  if (templateTierMap.size) {
+    const nextTop = mergeVendorRentsIntoTierList(
+      productPlain.rentalConfigurations || [],
+      templateTierMap,
+    );
+    const prevTop = (productPlain.rentalConfigurations || []).map(plainDoc);
+    if (JSON.stringify(nextTop) !== JSON.stringify(prevTop)) {
+      patch.rentalConfigurations = nextTop;
+      changed = true;
+    }
   }
 
   if (Array.isArray(productPlain.variants) && productPlain.variants.length) {
     let variantsChanged = false;
-    const nextVariants = productPlain.variants.map((variant) => {
-      const variantPlain = plainDoc(variant);
-      const nextCfgs = mergeVendorRentsIntoTierList(
-        variantPlain?.rentalConfigurations || [],
-        templateTierMap,
-      );
-      const prevCfgs = (variantPlain?.rentalConfigurations || []).map(plainDoc);
-      if (JSON.stringify(nextCfgs) !== JSON.stringify(prevCfgs)) {
+    const nextVariants = productPlain.variants.map((variant, i) => {
+      let next = plainDoc(variant);
+      const tplVariantImages = cleanUrls(tplVariants[i]?.images).slice(0, 10);
+      if (
+        tplVariantImages.length &&
+        JSON.stringify(cleanUrls(next.images)) !==
+          JSON.stringify(tplVariantImages)
+      ) {
+        next = { ...next, images: tplVariantImages };
         variantsChanged = true;
-        return { ...variantPlain, rentalConfigurations: nextCfgs };
       }
-      return variantPlain;
+      if (templateTierMap.size) {
+        const prevCfgs = (next?.rentalConfigurations || []).map(plainDoc);
+        const nextCfgs = mergeVendorRentsIntoTierList(prevCfgs, templateTierMap);
+        if (JSON.stringify(nextCfgs) !== JSON.stringify(prevCfgs)) {
+          next = { ...next, rentalConfigurations: nextCfgs };
+          variantsChanged = true;
+        }
+      }
+      return next;
     });
     if (variantsChanged) {
       patch.variants = nextVariants;

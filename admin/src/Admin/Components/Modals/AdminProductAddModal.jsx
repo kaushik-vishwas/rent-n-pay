@@ -7875,6 +7875,7 @@ const AdminProductAddModal = ({
                                 <span className="mt-1 text-xs text-gray-500">
                                   {mediaTotal}/10 uploaded
                                 </span>
+                                <span className="mt-1 text-xs text-gray-500">Recommended size: 800x800px</span>
                                 <input
                                   id={mediaInputId}
                                   type="file"

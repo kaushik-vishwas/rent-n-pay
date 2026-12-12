@@ -1114,7 +1114,6 @@ const AdminSidebar = () => {
         '/system/approval',
         '/system/refund-approval',
         '/system/featured',
-        '/system/commission',
         //   '/system/banners',
         //   '/system/contact-enquiries',
         //   '/finances/tax',
@@ -1136,7 +1135,7 @@ const AdminSidebar = () => {
         { to: '/system/refund-approval', label: 'Refund Approval' },
         { to: '/system/featured', label: 'Featured' },
         { to: '/categories', label: 'Categories' },
-        { to: '/system/commission', label: 'Commission' },
+        // Commission hidden for now (only Tax is shown).
         { to: '/finances/tax', label: 'Tax' },
         { to: '/system/contact-enquiries', label: 'Contact Enquiries' },
         // { to: '/system/rent-banners', label: 'Rent Banners' },

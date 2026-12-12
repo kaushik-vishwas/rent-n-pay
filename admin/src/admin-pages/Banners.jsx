@@ -794,6 +794,7 @@ export default function BannersPage() {
                 >
                   {preview ? 'Change Image' : 'Click to upload image'}
                 </button>
+                <p className="mt-1.5 text-xs text-gray-500">Recommended size: 1200x400px</p>
               </div>
 
               <div>

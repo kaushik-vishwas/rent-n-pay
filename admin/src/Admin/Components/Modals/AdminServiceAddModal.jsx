@@ -2596,7 +2596,7 @@ export default function AdminServiceAddModal({
                 PNG, JPG up to 10MB • 0/10 uploaded
               </p> */}
               <p className="text-xs text-gray-500">
-                PNG, JPG up to 10MB •{' '}
+                PNG, JPG up to 10MB • Recommended size: 800x800px •{' '}
                 {form.images.length + form.existingImages.length}/10 uploaded
               </p>
               <input

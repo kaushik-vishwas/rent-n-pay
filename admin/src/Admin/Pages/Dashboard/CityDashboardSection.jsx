@@ -978,7 +978,6 @@ function CityDashboardSection() {
         label: 'Commission',
         value: m.commission || 0,
         color: '#f97316',
-        href: '/system/commission',
       },
       {
         key: 'pending',

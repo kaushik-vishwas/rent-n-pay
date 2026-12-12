@@ -50,6 +50,23 @@ function resolveDiscountPercent(offer) {
   return Number(offer.discountPercent || 0);
 }
 
+/**
+ * Product cards read `product.image`. Some listings only have images on
+ * `images[]` or on their variants (e.g. admin-created listings), so fall back
+ * to those instead of showing the placeholder.
+ */
+function withResolvedProductImage(p) {
+  if (p?.image) return p;
+  const fromImages = Array.isArray(p?.images)
+    ? p.images.find((u) => typeof u === 'string' && u.trim())
+    : '';
+  const fromVariants = (Array.isArray(p?.variants) ? p.variants : [])
+    .flatMap((v) => (Array.isArray(v?.images) ? v.images : []))
+    .find((u) => typeof u === 'string' && u.trim());
+  const resolved = fromImages || fromVariants || '';
+  return resolved ? { ...p, image: resolved } : p;
+}
+
 const Products = () => {
   const isAuthenticated = useSelector((s) => s.auth.isAuthenticated);
   const dispatch = useDispatch();
@@ -116,7 +133,7 @@ const Products = () => {
         offers.forEach((o) => {
           map[String(o.productId?._id || o.productId)] = o;
         });
-        setAllProducts(list);
+        setAllProducts(list.map(withResolvedProductImage));
         setOffersByProduct(map);
         setBoostedProductIds(boostRes.data?.boostedProductIds || []);
       })
@@ -158,10 +175,25 @@ const Products = () => {
       return;
     }
     setSubCatLoading(true);
-    api
-      .get(`/admin/get-sub-categories/${selectedCategory._id}`)
-      .then((res) => {
-        const subs = res.data || [];
+    // Sub-categories hang off each duplicate category row, so load them all
+    // for this name and merge them.
+    const selKey = String(selectedCategory.name || '').trim().toLowerCase();
+    const sameNameIds = categoriesMaster
+      .filter((c) => String(c.name || '').trim().toLowerCase() === selKey)
+      .map((c) => c._id);
+    Promise.all(
+      sameNameIds.map((id) =>
+        api.get(`/admin/get-sub-categories/${id}`).then((res) => res.data || []),
+      ),
+    )
+      .then((lists) => {
+        const seenSub = new Set();
+        const subs = lists.flat().filter((s) => {
+          const k = String(s.name || '').trim().toLowerCase();
+          if (seenSub.has(k)) return false;
+          seenSub.add(k);
+          return true;
+        });
         setSubCategories(subs);
         // Auto-select first subcategory if none already selected
         if (subs.length > 0 && !filters.subCategory) {
@@ -614,7 +646,7 @@ const Products = () => {
   //   }
   //   return categoriesMaster;
   // }, [categoriesMaster, typeUrl, tabUrl]);
-  const displayCategoriesMaster = useMemo(() => {
+  const rawDisplayCategories = useMemo(() => {
     const t = String(typeUrl).toLowerCase();
     if (t === 'rental') {
       return categoriesMaster.filter((c) => c.availableInRent);
@@ -632,6 +664,17 @@ const Products = () => {
       (c) => c.availableInRent || c.availableInBuy,
     );
   }, [categoriesMaster, typeUrl, tabUrl]);
+
+  // The same category can exist more than once in the DB (same name, different
+  // slug). Show each name once so the pills are not doubled.
+  const displayCategoriesMaster = useMemo(() => {
+    const seen = new Map();
+    for (const c of rawDisplayCategories) {
+      const key = String(c.name || '').trim().toLowerCase();
+      if (!seen.has(key)) seen.set(key, c);
+    }
+    return [...seen.values()];
+  }, [rawDisplayCategories]);
 
   const subCategoryOptions = useMemo(() => {
     const rows = allProducts

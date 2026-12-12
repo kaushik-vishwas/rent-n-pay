@@ -125,6 +125,7 @@ const ProductEdit = () => {
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">Images (new)</label>
           <input type="file" accept="image/*" multiple onChange={(e) => setFiles(Array.from(e.target.files))} className="w-full px-4 py-2 border rounded-lg" />
+          <p className="mt-1 text-xs text-gray-500">Recommended size: 800x800px</p>
           {form.images?.length > 0 && (
             <div className="mt-2 flex gap-2 flex-wrap">
               {form.images.map((src, i) => (
