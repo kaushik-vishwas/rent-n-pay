@@ -1204,6 +1204,7 @@
 
 'use client';
 
+import { cropImageToSquare } from '@/utils/squareImage';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
@@ -1282,7 +1283,10 @@ function MediaDropZone({
           type="file"
           accept={accept}
           className="hidden"
-          onChange={(e) => onFile(e.target.files?.[0] || null)}
+          onChange={async (e) => {
+            const f = e.target.files?.[0] || null;
+            onFile(f ? await cropImageToSquare(f) : null);
+          }}
         />
         {file ? (
           <div className="relative p-3 w-full">

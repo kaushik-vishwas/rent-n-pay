@@ -384,12 +384,12 @@ const FeaturedCategories = () => {
                 <button
                   type="button"
                   onClick={() => router.push(getCategoryRedirect(item))}
-                  className="w-full bg-[#F7F7F8] border border-[#99A1AF] rounded-xl h-[72px] sm:h-[90px] md:h-[135px] hover:shadow-md hover:border-orange-400 hover:bg-orange-50 transition-all duration-300 group-hover:scale-105 flex items-center justify-center overflow-hidden"
+                  className="w-full bg-[#F7F7F8] border border-[#99A1AF] rounded-xl aspect-square hover:shadow-md hover:border-orange-400 hover:bg-orange-50 transition-all duration-300 group-hover:scale-105 flex items-center justify-center overflow-hidden"
                 >
                   <img
                     src={item.image || mainimg}
                     alt={item.name}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                    className="w-full h-full object-contain p-1 md:p-2 transition-transform duration-300 group-hover:scale-110"
                   />
                 </button>
 

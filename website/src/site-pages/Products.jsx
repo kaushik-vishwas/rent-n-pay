@@ -1352,10 +1352,10 @@ const Products = () => {
                     className="shrink-0 flex flex-col items-center gap-1.5 pt-0 pb-1.5 px-0 bg-transparent transition"
                   >
                     <div
-                      className={`w-full h-14 rounded-xl border overflow-hidden relative ${
+                      className={`w-full aspect-square rounded-xl border overflow-hidden relative ${
                         isActive
                           ? 'border-orange-400 bg-orange-50'
-                          : 'border-gray-200 bg-gray-100 hover:bg-gray-50'
+                          : 'border-gray-200 bg-white hover:bg-gray-50'
                       }`}
                       style={{
                         WebkitMaskImage:
@@ -1368,7 +1368,7 @@ const Products = () => {
                           alt={sub.name}
                           width={80}
                           height={56}
-                          className="w-full h-full object-cover block"
+                          className="w-full h-full object-contain block"
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center text-[10px] text-gray-400 font-medium">

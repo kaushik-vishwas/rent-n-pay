@@ -1702,6 +1702,7 @@ import {
   getSubCategories,
 } from '../../../redux/slices/categorySlice';
 import { apiCreateSubCategory } from '@/service/api';
+import { cropImageToSquare } from '@/utils/squareImage';
 
 const emptySpecRow = () => ({ label: '', value: '' });
 
@@ -3371,7 +3372,9 @@ export default function AdminServiceAddModal({
                     accept="image/*"
                     className="hidden"
                     onChange={(e) =>
-                      setNewSubCatImage(e.target.files?.[0] || null)
+                      cropImageToSquare(e.target.files?.[0] || null).then((f) =>
+                        setNewSubCatImage(f),
+                      )
                     }
                   />
                   {newSubCatImage ? (

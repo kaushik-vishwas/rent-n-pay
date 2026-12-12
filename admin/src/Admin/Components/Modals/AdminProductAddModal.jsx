@@ -4778,6 +4778,7 @@ import {
   getSubCategories,
 } from '../../../redux/slices/categorySlice';
 import { apiCreateSubCategory } from '@/service/api';
+import { cropImageToSquare } from '@/utils/squareImage';
 
 /** Prefer icon URL, then image, for category / subcategory picker cards. */
 function categoryOrSubAssetUrl(item) {
@@ -9468,7 +9469,9 @@ const AdminProductAddModal = ({
                     accept="image/*"
                     className="hidden"
                     onChange={(e) =>
-                      setNewSubCatImage(e.target.files?.[0] || null)
+                      cropImageToSquare(e.target.files?.[0] || null).then((f) =>
+                        setNewSubCatImage(f),
+                      )
                     }
                   />
                   {newSubCatImage ? (
