@@ -9898,36 +9898,37 @@ export default function VendorProductAddModal({
   //     prev.map((row, i) => (i === idx ? { ...row, [field]: value } : row)),
   //   );
   // };
-  const updateSpecRow = (idx, field, value) => {
-    setSpecRowList((prev) =>
-      prev.map((row, i) => (i === idx ? { ...row, [field]: value } : row)),
+  // In edit mode the saved payload reads each variant's own specRows, so every
+  // spec change must be written there. Previously this only happened when a
+  // variant was expanded/selected, so edits made otherwise were silently lost.
+  const persistSpecRowsToVariant = (rows) => {
+    if (mode !== 'edit' || isTemplateBased) return;
+    const targetId = activeManualVariantId ?? manualVariants[0]?.id;
+    if (!targetId) return;
+    setManualVariants((prev) =>
+      prev.map((x) => (x.id === targetId ? { ...x, specRows: rows } : x)),
     );
-    // In manual edit, also persist to the variant's specRows
-    if (mode === 'edit' && !isTemplateBased && activeManualVariantId) {
-      setManualVariants((prev) =>
-        prev.map((x) =>
-          x.id === activeManualVariantId
-            ? {
-                ...x,
-                specRows: x.specRows.map((r, i) =>
-                  i === idx ? { ...r, [field]: value } : r,
-                ),
-              }
-            : x,
-        ),
-      );
-    }
+  };
+
+  const updateSpecRow = (idx, field, value) => {
+    const next = specRowList.map((row, i) =>
+      i === idx ? { ...row, [field]: value } : row,
+    );
+    setSpecRowList(next);
+    persistSpecRowsToVariant(next);
   };
 
   const addSpecRow = () => {
-    setSpecRowList((prev) => [...prev, { label: '', value: '' }]);
+    const next = [...specRowList, { label: '', value: '' }];
+    setSpecRowList(next);
+    persistSpecRowsToVariant(next);
   };
 
   const removeSpecRow = (idx) => {
-    setSpecRowList((prev) => {
-      const next = prev.filter((_, i) => i !== idx);
-      return next.length ? next : [{ label: '', value: '' }];
-    });
+    const filtered = specRowList.filter((_, i) => i !== idx);
+    const next = filtered.length ? filtered : [{ label: '', value: '' }];
+    setSpecRowList(next);
+    persistSpecRowsToVariant(next);
   };
 
   const buildVariantsPayload = () => {
@@ -10058,15 +10059,20 @@ export default function VendorProductAddModal({
           condition: String(v.condition || condition || '').trim(),
           price: String(v.price || fullTemplate.price || '').trim(),
           stock: toNum(v.stock, 0),
-          // Copy variantSpecs from template so edit mode and storefront can read them
-          variantSpecs: Array.isArray(v.variantSpecs)
-            ? v.variantSpecs
-                .filter((r) => String(r?.label || '').trim())
-                .map((r) => ({
-                  label: String(r.label || '').trim(),
-                  value: String(r.value ?? '').trim(),
-                }))
-            : [],
+          // Copy variantSpecs from template so edit mode and storefront can read them.
+          // In edit mode the vendor's spec rows for the variant being edited win.
+          variantSpecs: (() => {
+            const useFormRows = mode === 'edit' && i === selectedTemplateVariantIndex;
+            const src = useFormRows ? specRowList : v.variantSpecs;
+            return Array.isArray(src)
+              ? src
+                  .filter((r) => String(r?.label || '').trim())
+                  .map((r) => ({
+                    label: String(r.label || '').trim(),
+                    value: String(r.value ?? '').trim(),
+                  }))
+              : [];
+          })(),
           // FIX: persist THIS variant's own rental tiers (month/day), not just
           // the shared top-level rentalConfigurations. Without this, every
           // variant ended up saved with the same ("common") rental price.
@@ -11024,7 +11030,9 @@ export default function VendorProductAddModal({
   // useEffect(() => {
   //   if (!isOpen || detailsLockedForSync) return;
   useEffect(() => {
-    if (!isOpen || detailsLockedForSync) return;
+    // Edit mode must always sync spec rows into `specs`, otherwise the saved
+    // top-level specifications keep the value from when the form was opened.
+    if (!isOpen || (detailsLockedForSync && mode !== 'edit')) return;
     if (mode === 'create' && customListing) return;
     if (mode === 'edit' && !isTemplateBased) return;
     const next = {};

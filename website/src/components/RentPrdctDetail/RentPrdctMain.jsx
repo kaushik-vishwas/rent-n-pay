@@ -4221,7 +4221,7 @@ const RentPrdctMain = ({
           </p>
 
           {/* Title + Rating */}
-          <div className="flex flex-row items-start justify-between gap-2 mt-2">
+          <div className="flex flex-row items-start justify-between gap-2 mt-3 sm:mt-4">
             <h1 className="text-xl sm:text-2xl font-semibold">{productName}</h1>
 
             {Number.isFinite(currentStock) && (

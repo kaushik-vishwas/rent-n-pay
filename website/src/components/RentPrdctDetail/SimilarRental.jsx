@@ -1050,7 +1050,7 @@ const SimilarRental = ({ currentProductId }) => {
                   </div>
 
                   {/* CONTENT */}
-                  <div className="px-2 sm:px-4 pb-2.5 sm:pb-4">
+                  <div className="px-2 sm:px-4 pt-2 sm:pt-3 pb-2.5 sm:pb-4">
                     {/* TITLE + CONDITION BADGE */}
                     <div className="flex justify-between items-center gap-1 sm:gap-2 mb-0.5 sm:mb-1">
                       <h3 className="text-xs sm:text-base font-semibold truncate">

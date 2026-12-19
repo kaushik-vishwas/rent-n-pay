@@ -229,7 +229,7 @@ const HomeMain = () => {
           className={`w-full overflow-hidden rounded-xl sm:rounded-2xl md:rounded-2xl shadow-lg relative group block banner-ratio ${
             !banner?.clickableUrl ? 'pointer-events-none' : ''
           }`}
-          style={{ aspectRatio: '21/9' }}
+          style={{ aspectRatio: '3/1' }}
         >
           {/* {loaded && banner?.image && (
             <img

@@ -2969,7 +2969,7 @@ const Trending = () => {
                       </div>
                     )}
                   </div>
-                  <div className="px-2 sm:px-4 pb-2.5 sm:pb-4">
+                  <div className="px-2 sm:px-4 pt-2 sm:pt-3 pb-2.5 sm:pb-4">
                     {/* <div className="flex justify-between items-start mb-1">
                       <h3 className="text-xl font-bold truncate">
                         {item.productName || item.title || item.name}

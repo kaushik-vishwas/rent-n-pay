@@ -1368,7 +1368,7 @@ const Products = () => {
                           alt={sub.name}
                           width={80}
                           height={56}
-                          className="w-full h-full object-contain block"
+                          className="w-full h-full object-cover block"
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center text-[10px] text-gray-400 font-medium">

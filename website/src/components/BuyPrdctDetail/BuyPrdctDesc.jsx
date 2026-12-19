@@ -501,37 +501,27 @@ const BuyPrdctDesc = ({ product, selectedVariantIdx = 0 }) => {
             <span className="font-bold text-[#F97316]">Specifications</span>
           </h1>
           <div className="border border-gray-200 bg-[#F8F9FA] rounded-xl overflow-hidden">
-            <table className="w-full table-fixed border-collapse text-sm">
-              <colgroup>
-                <col className="w-1/4" />
-                <col className="w-1/4" />
-                <col className="w-1/4" />
-                <col className="w-1/4" />
-              </colgroup>
-              <tbody>
-                {pairs.map(([left, right], idx) => (
-                  <tr
-                    key={`row-${idx}`}
-                    className={
-                      idx < pairs.length - 1 ? 'border-b border-gray-300' : ''
-                    }
+            {/* Mobile: one spec per row. sm+: two specs per row. */}
+            <dl className="grid grid-cols-1 sm:grid-cols-2 text-sm">
+              {pairs
+                .flatMap(([left, right]) => [left, right])
+                .filter((spec) => spec?.label)
+                .map((spec, idx) => (
+                  <div
+                    key={`spec-${idx}`}
+                    className={`flex items-start justify-between gap-3 px-4 py-3 sm:px-5 sm:py-4 border-b border-gray-300 last:border-b-0 ${
+                      idx % 2 === 0 ? 'sm:border-r' : ''
+                    }`}
                   >
-                    <td className="px-5 py-4 font-bold text-[#364153]">
-                      {left.label}
-                    </td>
-                    <td className="px-5 py-4 font-medium text-black text-right border-r border-gray-300">
-                      {left.value}
-                    </td>
-                    <td className="px-5 py-4 font-bold text-[#364153]">
-                      {right?.label || ''}
-                    </td>
-                    <td className="px-5 py-4 font-medium text-black text-right">
-                      {right?.value || ''}
-                    </td>
-                  </tr>
+                    <dt className="font-bold text-[#364153] min-w-0 break-words">
+                      {spec.label}
+                    </dt>
+                    <dd className="font-medium text-black text-right min-w-0 break-words">
+                      {spec.value || '—'}
+                    </dd>
+                  </div>
                 ))}
-              </tbody>
-            </table>
+            </dl>
           </div>
 
           {/* Seller card */}
