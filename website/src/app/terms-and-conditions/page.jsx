@@ -1193,8 +1193,8 @@ const TermsAndConditions = () => {
           , a Limited Liability Partnership incorporated under the Limited
           Liability Partnership Act, 2008, with its registered office at{' '}
           <span className="font-semibold text-black">
-            Fl. No. B1-1002, Amrutvel Society, Sr. No. 41/1/1, Near Kakde
-            Terrace, Warje, Pune – 411058, Maharashtra, India.
+            B1-1002, Sr. No. 41/1/1, Near Kakade Terrace, Warje, Pune –
+            411058, Maharashtra, India.
           </span>
           <br />
           <br />

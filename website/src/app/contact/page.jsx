@@ -676,13 +676,20 @@ export default function ContactPage() {
                     </p>
 
                     <p className="mt-2 sm:mt-3 text-[#0b0b0b] text-xs sm:text-sm leading-5 sm:leading-5">
-                      Rentnpay Private Limited
+                      Rentnpay Commerce LLP
                       <br />
                       B1-1002, Sr. No. 41/1/1,
                       <br />
-                      Near Kakde Terrace, Warje,
+                      Near Kakade Terrace, Warje,
                       <br />
                       Pune – 411058, Maharashtra, India
+                      <br />
+                      <br />
+                      LLPIN: ACX - 5815
+                      <br />
+                      GSTIN: 27ABNFR6490F1ZO
+                      <br />
+                      Founded: September, 2025
                     </p>
                   </div>
                 </div>
@@ -724,7 +731,17 @@ export default function ContactPage() {
                 </div>
 
                 <p className="mt-5 text-black font-semibold text-sm">
-                  +91 124 456 7890
+                  +91 80555 17935
+                </p>
+
+                <p className="mt-2 text-black font-semibold text-sm">
+                  Email:{' '}
+                  <a
+                    href="mailto:support@rentnpay.com"
+                    className="text-[#2563eb] underline"
+                  >
+                    support@rentnpay.com
+                  </a>
                 </p>
 
                 <p className="text-xs font-semibold text-gray-500 mt-1">

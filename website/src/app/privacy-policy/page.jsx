@@ -718,8 +718,8 @@ const PrivacyPolicy = () => {
             </span>{' '}
             is a Limited Liability Partnership incorporated and registered under
             the Limited Liability Partnership Act, 2008, having its registered
-            office at Fl. No. B1-1002, Amrutvel Social, Sr. No. 41/1/1, Near
-            Kakde Terrace, Warje, Pune - 411058, Maharashtra, India
+            office at B1-1002, Sr. No. 41/1/1, Near Kakade Terrace, Warje, Pune – 411058,
+            Maharashtra, India
             (&quot;Rentnpay&quot;). Rentnpay is strongly committed to protecting
             your privacy and has taken all necessary and reasonable measures to
             protect your personal information and handle the same in a safe and
@@ -850,14 +850,13 @@ const PrivacyPolicy = () => {
                       </span>
                     </p>
                     <p>
-                      <span className="font-medium text-black">Name:</span> Mr.
-                      Kishor Shivaji Navale
+                      <span className="font-medium text-black">Name:</span> Mr. Ganesh Amol Kulkarni
                     </p>
                     <p>
                       <span className="font-medium text-black">
                         Designation:
                       </span>{' '}
-                      Designated Partner &amp; Grievance Redressal Officer
+                      Grievance Redressal Officer
                     </p>
                     <p>
                       <span className="font-medium text-black">Email:</span>{' '}
@@ -870,8 +869,8 @@ const PrivacyPolicy = () => {
                     </p>
                     <p>
                       <span className="font-medium text-black">Address:</span>{' '}
-                      Fl. No. B1-1002, Amrutvel Social, Sr. No. 41/1/1, Near
-                      Kakde Terrace, Warje, Pune - 411058, Maharashtra, India.
+                      B1-1002, Sr. No. 41/1/1, Near Kakade Terrace, Warje, Pune – 411058,
+                      Maharashtra, India.
                     </p>
                   </div>
                   <p>

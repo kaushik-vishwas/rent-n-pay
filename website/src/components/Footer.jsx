@@ -361,7 +361,10 @@ const Footer = () => {
 
             <div className="flex gap-4">
               <a
-                href="#"
+                href="https://www.facebook.com/profile.php?id=61580147675569"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
                 className="p-2 bg-[#1877F2] rounded-full  transition-colors"
               >
                 <Facebook size={16} className="text-white" />
@@ -373,7 +376,10 @@ const Footer = () => {
                 <FaXTwitter className="text-black text-base" />
               </a>
               <a
-                href="#"
+                href="https://www.instagram.com/rentnpay_india?fqnt=dWJ2NnFheHFpMGt4"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
                 className="p-2 rounded-full bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#515BD4] hover:opacity-90 transition-opacity"
               >
                 <Instagram size={16} className="text-white" />
