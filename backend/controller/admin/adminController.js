@@ -497,9 +497,11 @@ export const resetAdminPassword = async (req, res) => {
       existingAdmin.password = newPassword;
       existingAdmin.role = 'admin';
       existingAdmin.isActive = true;
+      if (!existingAdmin.name) existingAdmin.name = 'Admin'; // schema requires name
       await existingAdmin.save();
     } else {
       await Admin.create({
+        name: 'Admin', // schema requires name
         email: normalizedEmail,
         password: newPassword,
         role: 'admin',
