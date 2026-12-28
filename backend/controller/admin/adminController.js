@@ -490,17 +490,22 @@ export const resetAdminPassword = async (req, res) => {
     // Best practice: create a DB record for env admin on first password reset.
     delete global._envAdminOtpStore[normalizedEmail];
 
-    // Upsert a real DB admin record so future logins use DB password
-    await Admin.findOneAndUpdate(
-      { email: normalizedEmail },
-      {
+    // Create or update the DB admin record via save()/create() so the
+    // pre-save hook hashes the password (findOneAndUpdate skips that hook).
+    const existingAdmin = await Admin.findOne({ email: normalizedEmail });
+    if (existingAdmin) {
+      existingAdmin.password = newPassword;
+      existingAdmin.role = 'admin';
+      existingAdmin.isActive = true;
+      await existingAdmin.save();
+    } else {
+      await Admin.create({
         email: normalizedEmail,
-        password: newPassword, // pre-save hook will hash it
+        password: newPassword,
         role: 'admin',
         isActive: true,
-      },
-      { upsert: true, new: true, setDefaultsOnInsert: true },
-    );
+      });
+    }
 
     return res.json({ message: 'Password reset successful. Please log in.' });
   } catch (error) {
