@@ -1,5 +1,6 @@
 import SellListingTemplate from '../../models/SellListingTemplate.js';
 import { uploadImageToCloudinary } from '../../config/cloudinaryUpload.js';
+import { syncVendorProductsFromListingTemplate } from '../../utils/listingTemplateVendorRent.js';
 
 const MAX_UPLOAD_FILES = 40;
 
@@ -237,7 +238,8 @@ export const updateSellListingTemplate = async (req, res) => {
       data,
       { new: true },
     );
-    res.json({ sellListingTemplate });
+    const sync = await syncVendorProductsFromListingTemplate(sellListingTemplate);
+    res.json({ sellListingTemplate, vendorProductsSynced: sync.updated });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }

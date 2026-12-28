@@ -623,12 +623,12 @@ const sections = [
     richBodies: [
       [
         `You have the option to access, modify, change, or request the deletion of your information, including personal information, by reaching out to us at `,
-        { email: 'customercare@rentnpay.com' },
+        { email: 'support@rentnpay.com' },
         `.`,
       ],
       [
         `If you wish to stop receiving non-essential, promotional, or marketing communications from us, please send an email to `,
-        { email: 'customercare@rentnpay.com' },
+        { email: 'support@rentnpay.com' },
         `.`,
       ],
       [
@@ -645,7 +645,7 @@ const sections = [
     richBodies: [
       [
         `If you choose to visit our Platforms, your visit and any dispute over privacy is subject to this Privacy Policy and Rental Terms and Conditions. The terms of this Privacy Policy do not govern Personal Information furnished through any means other than the Platforms. If you have any questions about this Privacy Policy or the Platforms' treatment of your Personal Information, please write to `,
-        { email: 'customercare@rentnpay.com' },
+        { email: 'support@rentnpay.com' },
       ],
     ],
   },

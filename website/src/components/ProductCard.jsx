@@ -709,7 +709,7 @@ const ProductCard = ({
           <img
             src={image || 'https://placehold.co/600x400'}
             alt={productName}
-            className="w-full aspect-square object-cover rounded-xl"
+            className="w-full aspect-square object-fill rounded-xl"
           />
         </Link> */}
 
@@ -717,7 +717,7 @@ const ProductCard = ({
           <img
             src={image || 'https://placehold.co/600x400'}
             alt={productName}
-            className="w-full aspect-square max-h-64 sm:max-h-72 object-cover rounded-xl"
+            className="w-full aspect-square max-h-64 sm:max-h-72 object-fill rounded-xl"
           />
         </Link>
 

@@ -112,31 +112,26 @@
 import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 
-const reviews = Array(12).fill({
-  name: 'Kalyan Mane',
-  role: 'IT professional',
-  date: 'March 28, 2025',
-  text: "I moved to the city for a 6-month project and didn't want to buy furniture. RentnPay let me furnish my entire apartment for just ₹1,500/mo. The zero-deposit option was a lifesaver!",
-});
+// Add one object per real customer review. Only these are shown.
+const reviews = [
+  {
+    name: 'Kalyan Mane',
+    role: 'IT professional',
+    date: 'March 28, 2025',
+    text: "I moved to the city for a 6-month project and didn't want to buy furniture. RentnPay let me furnish my entire apartment for just ₹1,500/mo. The zero-deposit option was a lifesaver!",
+  },
+  // Slots for 4 more real reviews. Fill in name, role, date and text.
+  // A slot is hidden until both name and text are filled in.
+  { name: '', role: '', date: '', text: '' },
+  { name: '', role: '', date: '', text: '' },
+  { name: '', role: '', date: '', text: '' },
+  { name: '', role: '', date: '', text: '' },
+];
+
+const allReviews = reviews.filter((r) => r.name.trim() && r.text.trim());
 
 const UsersReviews = () => {
-  const [page, setPage] = useState(0);
-  const reviewsPerPage = 6;
-
-  const start = page * reviewsPerPage;
-  const visibleReviews = reviews.slice(start, start + reviewsPerPage);
-
-  const next = () => {
-    if (start + reviewsPerPage < reviews.length) {
-      setPage(page + 1);
-    }
-  };
-
-  const prev = () => {
-    if (page > 0) {
-      setPage(page - 1);
-    }
-  };
+  const visibleReviews = allReviews;
 
   return (
     <section className="w-full pt-3 sm:pt-6 pb-10 sm:pb-16 px-4  overflow-hidden">
@@ -151,11 +146,11 @@ const UsersReviews = () => {
         <div className="absolute left-1/2 top-1/2 w-[260px] h-[260px] sm:w-[420px] sm:h-[420px] bg-orange-200 rounded-full blur-3xl opacity-40 -translate-x-1/2 -translate-y-1/2 z-0"></div>
 
         {/* Reviews Grid */}
-        <div className="relative flex overflow-x-auto sm:overflow-visible gap-2 sm:gap-6 sm:grid sm:grid-cols-2 lg:grid-cols-3 -mx-4 px-4 sm:mx-0 sm:px-0 snap-x snap-mandatory sm:snap-none scrollbar-hide z-10">
+        <div className="relative flex flex-nowrap overflow-x-auto gap-3 sm:gap-6 -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 snap-x snap-mandatory scrollbar-hide z-10">
           {visibleReviews.map((item, index) => (
             <div
               key={index}
-              className="bg-white p-3 sm:p-6 rounded-xl border shadow-sm hover:shadow-md transition w-[52%] flex-shrink-0 snap-start sm:w-auto sm:flex-shrink"
+              className="bg-white p-3 sm:p-6 rounded-xl border shadow-sm hover:shadow-md transition w-[52%] sm:w-[340px] lg:w-[360px] flex-shrink-0 snap-start"
             >
               {/* Tag */}
               <p className="text-xs sm:text-sm font-medium text-gray-500 mb-2 sm:mb-3">
@@ -213,8 +208,8 @@ const UsersReviews = () => {
                 </div>
 
                 <img
-                  src="https://i.pravatar.cc/40"
-                  className="w-8 h-8 sm:w-10 sm:h-10 rounded-full"
+                  src={`https://i.pravatar.cc/80?img=${index + 1}`}
+                  className="w-8 h-8 sm:w-10 sm:h-10 rounded-full object-cover"
                   alt="user"
                 />
               </div>

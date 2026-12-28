@@ -1068,7 +1068,7 @@ export default function BuySimilarProducts({ currentProductId }) {
                       }
                       alt={item?.productName || 'product'}
                       // h-44 sm:h-48
-                      className="w-full aspect-square object-cover rounded-xl transition-transform duration-300 group-hover:scale-105"
+                      className="w-full aspect-square object-fill rounded-xl transition-transform duration-300 group-hover:scale-105"
                     />
 
                     {/* bottom-left: stock/delivery status */}

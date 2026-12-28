@@ -2285,6 +2285,7 @@ async function downloadInvoicePDF(r, displayInvoiceNo, adminRemark) {
     pdf.text(line, rightX, addrY, { align: 'right' });
     addrY += 5;
   });
+  
 
   y = Math.max(logoY + 16, addrY + 4);
 

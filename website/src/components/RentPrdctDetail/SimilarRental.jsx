@@ -998,7 +998,7 @@ const SimilarRental = ({ currentProductId }) => {
                       src={item?.image || mainimg}
                       alt={item?.productName || 'product'}
                       // className="w-full h-48 sm:h-52 object-cover rounded-xl"
-                      className="w-full aspect-square object-cover rounded-xl"
+                      className="w-full aspect-square object-fill rounded-xl"
                     />
 
                     {/* bottom left status */}

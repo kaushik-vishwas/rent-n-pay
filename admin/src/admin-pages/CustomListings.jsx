@@ -1718,10 +1718,22 @@ function buildListingFormData(form) {
   payload.append('subCategory', form.subCategory);
   payload.append('brand', form.brand || '');
   payload.append('condition', form.condition || 'Good');
-  payload.append('shortDescription', '');
+  payload.append('shortDescription', String(form.shortDescription || ''));
   payload.append('description', form.description || '');
-  payload.append('productCustomSpecs', JSON.stringify([]));
-  payload.append('specifications', JSON.stringify({}));
+  payload.append(
+    'productCustomSpecs',
+    JSON.stringify(
+      Array.isArray(form.productCustomSpecs) ? form.productCustomSpecs : [],
+    ),
+  );
+  payload.append(
+    'specifications',
+    JSON.stringify(
+      form.specifications && typeof form.specifications === 'object'
+        ? form.specifications
+        : {},
+    ),
+  );
 
   // const variantsPayload = variants.map((v) => ({
   //   variantName: v.variantName,

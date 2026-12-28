@@ -717,7 +717,7 @@ const ServiceDetailsMain = () => {
                 <img
                   src={activeImg}
                   alt={productName}
-                  className="w-full aspect-square object-cover select-none"
+                  className="w-full aspect-square object-fill select-none"
                   draggable={false}
                 />
               </div>
@@ -748,7 +748,7 @@ const ServiceDetailsMain = () => {
                         <img
                           src={src}
                           alt={`thumb-${i}`}
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-fill"
                         />
                       </button>
                     ))}

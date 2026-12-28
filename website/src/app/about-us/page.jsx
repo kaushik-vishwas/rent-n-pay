@@ -1052,7 +1052,7 @@ const AboutUs = () => {
             </p>
             <p className="text-sm text-gray-600">
               <span className="font-semibold text-black">Business Email:</span>{' '}
-              info@rentnpay.com
+              support@rentnpay.com
             </p>
             <p className="text-sm text-gray-600">
               <span className="font-semibold text-black">Phone:</span> +91-

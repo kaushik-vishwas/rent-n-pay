@@ -1,5 +1,6 @@
 import ServiceListingTemplate from '../../models/ServiceListingTemplate.js';
 import { uploadImageToCloudinary } from '../../config/cloudinaryUpload.js';
+import { syncServiceProductsFromServiceTemplate } from '../../utils/listingTemplateVendorRent.js';
 
 const MAX_UPLOAD_FILES = 40;
 
@@ -262,9 +263,12 @@ export const updateServiceListingTemplate = async (req, res) => {
       { new: true },
     );
 
+    const sync = await syncServiceProductsFromServiceTemplate(serviceListingTemplate);
+
     res.json({
       message: 'Service listing template updated',
       serviceListingTemplate,
+      vendorProductsSynced: sync.updated,
     });
   } catch (error) {
     res.status(500).json({ message: error.message });

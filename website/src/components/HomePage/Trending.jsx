@@ -2585,7 +2585,7 @@ const Trending = () => {
                       src={service.image || service.imageUrl || mainimg}
                       alt={service.title || service.name}
                       // className="w-full h-40 sm:h-44 object-cover"
-                      className="w-full aspect-square object-cover"
+                      className="w-full aspect-square object-fill"
                     />
 
                     {/* bottom left badge */}
@@ -2911,7 +2911,7 @@ const Trending = () => {
                       src={item.image || item.imageUrl || mainimg}
                       alt="product"
                       // className="w-full h-44 sm:h-48 object-cover rounded-xl"
-                      className="w-full aspect-square object-cover rounded-xl"
+                      className="w-full aspect-square object-fill rounded-xl"
                     />
                     <div className="absolute bottom-3 left-3">
                       {statusType === 'delivery' ? (

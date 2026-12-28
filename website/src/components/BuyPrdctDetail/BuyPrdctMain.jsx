@@ -1254,7 +1254,7 @@ const BuyPrdctMain = ({
               <img
                 src={mainImg}
                 alt={product?.productName || 'Product'}
-                className="w-full h-full object-cover select-none"
+                className="w-full h-full object-fill select-none"
                 draggable={false}
               />
             </div>
@@ -1284,7 +1284,7 @@ const BuyPrdctMain = ({
                     <img
                       src={src}
                       alt=""
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-fill"
                     />
                   </button>
                 ))}

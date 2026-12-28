@@ -1163,7 +1163,7 @@ export default function Wishlist() {
                         'https://placehold.co/600x400/e5e7eb/6b7280?text=IMG'
                       }
                       alt={item.productName}
-                      className="w-full aspect-square object-cover rounded-xl"
+                      className="w-full aspect-square object-fill rounded-xl"
                     />
 
                     <div className="absolute bottom-3 left-3">

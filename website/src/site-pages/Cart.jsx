@@ -9864,7 +9864,7 @@ const Cart = () => {
                         'https://via.placeholder.com/100?text=Service'
                       }
                       alt=""
-                      className="w-full sm:w-28 h-28 object-cover rounded-xl"
+                      className="w-full sm:w-28 h-28 object-fill rounded-xl"
                     />
                     <span className="absolute top-2 left-2 text-[10px] uppercase px-2 py-0.5 rounded-full text-white bg-red-500">
                       Service
@@ -9946,7 +9946,7 @@ const Cart = () => {
                           'https://via.placeholder.com/100?text=Service'
                         }
                         alt=""
-                        className="w-full sm:w-28 h-24 sm:h-28 object-cover rounded-xl"
+                        className="w-full sm:w-28 h-24 sm:h-28 object-fill rounded-xl"
                       />
                       <span className="absolute top-1 left-1 sm:top-2 sm:left-2 text-[8px] sm:text-[10px] uppercase px-1.5 py-0.5 sm:px-2 rounded-full text-white bg-[#8B5CF6] font-semibold">
                         Service
@@ -10126,7 +10126,7 @@ const Cart = () => {
                     <img
                       src={imgSrc(item.image)}
                       alt=""
-                      className="w-full sm:w-28 h-28 object-cover rounded-xl"
+                      className="w-full sm:w-28 h-28 object-fill rounded-xl"
                       onError={(e) => {
                         e.target.src = 'https://via.placeholder.com/100';
                       }}
@@ -10154,7 +10154,7 @@ const Cart = () => {
                     <img
                       src={imgSrc(item.image)}
                       alt=""
-                      className="w-full sm:w-28 h-24 sm:h-28 object-cover rounded-xl hover:opacity-90 transition"
+                      className="w-full sm:w-28 h-24 sm:h-28 object-fill rounded-xl hover:opacity-90 transition"
                       onError={(e) => {
                         e.target.src = 'https://via.placeholder.com/100';
                       }}

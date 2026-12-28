@@ -4031,7 +4031,7 @@ const RentPrdctMain = ({
           <img
             src={mainImg}
             alt={productName}
-            className="w-full h-56 sm:h-72 md:h-80 lg:h-[420px] object-cover"
+            className="w-full h-56 sm:h-72 md:h-80 lg:h-[420px] object-fill"
           />
         </div>
 
@@ -4052,7 +4052,7 @@ const RentPrdctMain = ({
                 src={img}
                 alt={`view-${thumbStart + i + 1}`}
                 onClick={() => setMainImg(img)}
-                className={`w-full h-14 sm:h-20 object-cover rounded-lg border cursor-pointer transition-all ${
+                className={`w-full h-14 sm:h-20 object-fill rounded-lg border cursor-pointer transition-all ${
                   mainImg === img
                     ? 'border-orange-500 ring-1 ring-orange-400'
                     : 'hover:border-orange-400'
@@ -4106,7 +4106,7 @@ const RentPrdctMain = ({
             <img
               src={mainImg}
               alt={productName}
-              className="w-full aspect-square object-cover select-none"
+              className="w-full aspect-square object-fill select-none"
               draggable={false}
             />
             {/* Bottom Right Verified Text */}
@@ -4137,7 +4137,7 @@ const RentPrdctMain = ({
                   src={img}
                   alt={`view-${thumbStart + i + 1}`}
                   onClick={() => setMainImg(img)}
-                  className={`w-full h-14 sm:h-20 object-cover rounded-lg border cursor-pointer transition-all ${
+                  className={`w-full h-14 sm:h-20 object-fill rounded-lg border cursor-pointer transition-all ${
                     mainImg === img
                       ? 'border-orange-500 ring-1 ring-orange-400'
                       : 'hover:border-orange-400'
