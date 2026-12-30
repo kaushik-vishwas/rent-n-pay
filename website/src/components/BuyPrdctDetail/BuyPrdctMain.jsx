@@ -1254,7 +1254,7 @@ const BuyPrdctMain = ({
               <img
                 src={mainImg}
                 alt={product?.productName || 'Product'}
-                className="w-full h-full object-fill select-none"
+                className="w-full h-full object-contain select-none"
                 draggable={false}
               />
             </div>

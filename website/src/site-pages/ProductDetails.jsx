@@ -94,7 +94,7 @@ const ProductDetails = () => {
             <img
               src={imgSrc(imgs[imgIndex])}
               alt={product.title}
-              className="w-full h-full object-fill"
+              className="w-full h-full object-contain"
               onError={(e) => {
                 e.target.src = 'https://via.placeholder.com/600?text=No+Image';
               }}
