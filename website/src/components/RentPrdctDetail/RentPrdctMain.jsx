@@ -4106,7 +4106,7 @@ const RentPrdctMain = ({
             <img
               src={mainImg}
               alt={productName}
-              className="w-full aspect-square object-contain select-none"
+              className="w-full aspect-square object-cover select-none"
               draggable={false}
             />
             {/* Bottom Right Verified Text */}
