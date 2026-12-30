@@ -1284,7 +1284,7 @@ const BuyPrdctMain = ({
                     <img
                       src={src}
                       alt=""
-                      className="h-full w-full object-fill"
+                      className="h-full w-full object-cover"
                     />
                   </button>
                 ))}

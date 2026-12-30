@@ -4052,7 +4052,7 @@ const RentPrdctMain = ({
                 src={img}
                 alt={`view-${thumbStart + i + 1}`}
                 onClick={() => setMainImg(img)}
-                className={`w-full h-14 sm:h-20 object-fill rounded-lg border cursor-pointer transition-all ${
+                className={`w-full h-14 sm:h-20 object-cover rounded-lg border cursor-pointer transition-all ${
                   mainImg === img
                     ? 'border-orange-500 ring-1 ring-orange-400'
                     : 'hover:border-orange-400'
@@ -4137,7 +4137,7 @@ const RentPrdctMain = ({
                   src={img}
                   alt={`view-${thumbStart + i + 1}`}
                   onClick={() => setMainImg(img)}
-                  className={`w-full h-14 sm:h-20 object-fill rounded-lg border cursor-pointer transition-all ${
+                  className={`w-full h-14 sm:h-20 object-cover rounded-lg border cursor-pointer transition-all ${
                     mainImg === img
                       ? 'border-orange-500 ring-1 ring-orange-400'
                       : 'hover:border-orange-400'

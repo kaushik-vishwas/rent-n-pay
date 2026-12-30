@@ -111,7 +111,7 @@ const ProductDetails = () => {
                   <img
                     src={imgSrc(src)}
                     alt=""
-                    className="w-full h-full object-fill"
+                    className="w-full h-full object-cover"
                     onError={(e) => {
                       e.target.src = 'https://via.placeholder.com/100';
                     }}
